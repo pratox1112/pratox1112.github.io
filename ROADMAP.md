@@ -4,7 +4,7 @@
 **Site:** https://pratox1112.github.io (GitHub Pages user site)
 **Repo:** `pratox1112/pratox1112.github.io`
 **Status:** Planning
-**Last updated:** Nov 13, 2026
+**Last updated:** Dec 7, 2026
 
 ---
 
@@ -119,15 +119,15 @@ pratox1112.github.io/
   - WCAG AA contrast in both themes
 - [x] Commit: `phase 3: design system`
 
-**Design (revised Nov 15, 2026, replaces the first approved "technical report" design)**
+**Design (revised Dec 7, 2026, replaces the earlier "technical report" and purple bento designs)**
 
-I asked for the look of kaushikmanivannan.com, built in plain HTML/CSS. This deliberately overrides the "avoid" list above (dark background with a glowing accent, rounded cards, gradient washes). The other rules still hold: no framework, no build step, no external scripts, and all content visible without JavaScript or animation.
+I asked for the layout and motion of jeevanandh32.github.io, in blue shades with one strong color to point things out, built in plain HTML/CSS/JS. This deliberately overrides the "avoid" list above (animations, dark background). The other rules hold: no framework, no build step, no external scripts, and all content readable without JavaScript.
 
-- **Theme:** dark only. Background `#04071A`, surfaces `#0B1030` / `#121A45`, borders `#232C5C`, text `#EEF0FF`, muted `#A7AED0`, accent `#C4A8FF`, gradient violet `#7C5CFF` → blue `#4F8CFF` → cyan `#5FD4FF`. Every text color passes WCAG AA on every surface (lowest is blue on `#121A45` at 5.2:1).
-- **Layout:** floating pill nav; grid-pattern hero with glows; bento tiles (status, what I build, toolkit, most recently, BrainCT stat, email CTA); project cards with a headline-number visual, figures and stack chips; an experience and education timeline; skill cards; a contact call to action with the footer.
-- **Type:** system sans for text; self-hosted IBM Plex Mono 400/600 for numbers, chips and dates.
-- **Motion:** hover transitions only, disabled under `prefers-reduced-motion`. "Copy email" uses a small inline script and stays hidden when the Clipboard API isn't available; the mailto link always works.
-- **Not reused from the reference:** its images, wording and code. Its 3D renders are replaced by CSS glows and a concentric-ring motif (a nod to CT imaging).
+- **Colors:** blues only, bg `#060B16`, surfaces `#0D1830` / `#12213F`, lines `#1C2D50`, text `#E6EDFB`, muted `#9AABCA`, blue `#8AB8FF` / `#3D82FF` / `#1D4FC4`. **Amber `#FFB340` is the single strong color**, used only for headline numbers, the active pipeline step, the primary button and the status dot.
+- **Layout:** sticky top bar (name, Work, Experience, Skills, Resume, Contact); hero with credential chips and an animated canvas; one large block per featured project (results panel on the left; headline, summary, pipeline, findings, stack chips and links on the right); experience as dated rows; education and skill cards; contact call to action with the footer.
+- **Motion (`site.js`):** scroll reveal, hero rise-in, growing heading rules, pipeline steps that light up in turn, and a hero canvas (a CT slice is scanned and its pixels flow through a small network into 5 outputs, one per hemorrhage subtype). The canvas pauses off-screen and in background tabs. Under `prefers-reduced-motion` nothing moves and the canvas draws one still frame. Animations never start content hidden, so text shows even if they don't run.
+- **Type:** system sans for text; self-hosted IBM Plex Mono for labels, numbers, chips and the pipeline.
+- **Not reused from the reference:** its images, videos, wording or code.
 
 ---
 
@@ -182,8 +182,8 @@ Tasks:
 Fill from Appendix A first, then enrich from the repo READMEs. Anything not in a source gets a `[TODO]` placeholder.
 
 - [x] **Home page:** replace all placeholder copy using Appendix A (positioning line uses option 1: "ML engineer building medical imaging models, LLM systems, and the infrastructure that serves them.")
-- [ ] **BrainCT case study:** source is the BrainCT repo README (URL in Open questions)
-- [ ] **NL2SQL case study:** source is the NL2SQL repo README (URL in Open questions)
+- [ ] **BrainCT case study:** source is the BrainCT repo README (URL in Open questions). Results table and stack filled from the README; problem, architecture, decisions, role and timeframe still [TODO]
+- [ ] **NL2SQL case study:** source is the NL2SQL repo README (URL in Open questions). Results table and stack filled from the README; problem, architecture, decisions, role and timeframe still [TODO]
 - [ ] **Mayo Clinic:** experience entry at resume-level detail only; no separate page for now
 - [ ] **Architecture diagrams** for both projects, exported to `assets/images/`
 - [ ] **Resume PDF** copied to `assets/resume.pdf` (current MLE version). Blocked: the current PDF includes my phone number; I'll export a version without it (see Open question 8)
