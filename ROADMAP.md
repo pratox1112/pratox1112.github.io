@@ -217,11 +217,11 @@ python -m http.server 8000
 
 **Launch**
 
-- [ ] Merge `redesign` into the default branch and push
-- [ ] Repo Settings → Pages: Source set to "Deploy from a branch," default branch, `/ (root)`. "Enforce HTTPS" checked.
-- [ ] Actions tab: wait for "pages build and deployment" to go green
+- [x] Merge `redesign` into the default branch and push (Dec 7, 2026, fast-forward to 2c40531; old site kept on `old-site`)
+- [x] Repo Settings → Pages: Source set to "Deploy from a branch," default branch, `/ (root)`. "Enforce HTTPS" checked.
+- [x] Actions tab: wait for "pages build and deployment" to go green
 - [ ] Visit https://pratox1112.github.io and hard-refresh (Ctrl+Shift+R / Cmd+Shift+R)
-- [ ] Re-run the link check on the live site
+- [x] Re-run the link check on the live site (pages, assets, resume and 404 all correct)
 
 ---
 
