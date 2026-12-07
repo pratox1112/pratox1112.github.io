@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#060b16">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/ibm-plex-mono-latin-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261207f">
+  <link rel="stylesheet" href="/styles.css?v=20261207g">
   <link rel="canonical" href="https://pratox1112.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Pratosh Karthikeyan">
@@ -23,7 +23,7 @@
   <meta name="twitter:title" content="Pratosh Karthikeyan">
   <meta name="twitter:description" content="Pratosh Karthikeyan, ML engineer: medical imaging models, LLM systems, and the infrastructure that serves them.">
   <meta name="twitter:image" content="https://pratox1112.github.io/assets/og-image.png">
-  <script src="/site.js?v=20261207f" defer></script>
+  <script src="/site.js?v=20261207g" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -52,7 +52,7 @@
           <p class="hero-tagline">Building medical imaging models, LLM systems, and the infrastructure that serves them.</p>
           <ul class="chips chips-lg">
             <li><span class="dot" aria-hidden="true"></span>MS ECE · Northeastern · Dec 2026</li>
-            <li>GPA 3.8/4.0</li>
+            <li>Computer Vision, Machine Learning and Algorithms</li>
             <li>Ex-Mayo Clinic</li>
           </ul>
           <div class="actions">
@@ -225,8 +225,13 @@
             <p>Rochester, MN</p>
           </div>
           <div>
-            <h3>Data Science Intern</h3>
-            <p class="job-org">Mayo Clinic</p>
+            <div class="job-head">
+              <span class="job-logo"><img src="/assets/images/logos/mayo-clinic.png" alt="" width="199" height="240" loading="lazy" decoding="async"></span>
+              <div>
+                <h3>Computational Pathology and AI Intern</h3>
+                <p class="job-org">Mayo Clinic</p>
+              </div>
+            </div>
             <ul>
             <li>Pretrained DINOv3 (ViT-G, ViT-H) pathology foundation models with self-supervised learning on 1,500 ovarian cancer WSIs (18.2M tiles) across 8 H100 GPUs on a Slurm cluster.</li>
             <li>Benchmarked DINOv3 checkpoints against UNI2 and Virchow2 with a PyTorch linear-probing pipeline on held-out data; ViT-G at 10x was the strongest in-house configuration.</li>
@@ -241,8 +246,13 @@
             <p>Chennai, India</p>
           </div>
           <div>
-            <h3>Data Science Intern</h3>
-            <p class="job-org">Ideatec Softwares</p>
+            <div class="job-head">
+              <span class="job-logo job-logo-mono" aria-hidden="true">I</span>
+              <div>
+                <h3>Data Science Intern</h3>
+                <p class="job-org">Ideatec Softwares</p>
+              </div>
+            </div>
             <ul>
             <li>Deployed an end-to-end AWS pipeline (S3, Glue, SageMaker) scoring 5 sensors at 5-minute intervals for anomaly detection.</li>
             <li>Developed anomaly detection models (Autoencoders, Isolation Forest, DBSCAN) reaching <strong>95% precision</strong> on labeled machine breakdown events; EDA-driven feature changes raised recall from 74% to 92%.</li>
@@ -256,8 +266,13 @@
             <p>Bangalore, India</p>
           </div>
           <div>
-            <h3>Data Engineering Intern</h3>
-            <p class="job-org">Diggibyte Technologies</p>
+            <div class="job-head">
+              <span class="job-logo"><img src="/assets/images/logos/diggibyte.png" alt="" width="192" height="192" loading="lazy" decoding="async"></span>
+              <div>
+                <h3>Data Engineering Intern</h3>
+                <p class="job-org">Diggibyte Technologies</p>
+              </div>
+            </div>
             <ul>
             <li>Built an ADF and Databricks pipeline for nested REST API JSON in PySpark and Delta Lake, <strong>cutting processing time 40%</strong>.</li>
             <li>Built reusable PySpark data models persisted in Delta Lake and orchestrated ETL workflows with Airflow.</li>

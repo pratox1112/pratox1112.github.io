@@ -785,6 +785,48 @@ strong {
   font-weight: 600;
 }
 
+/* Company logo beside the role. Logos are dark artwork, so they sit on a white tile */
+.job-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: var(--space-2);
+}
+
+.job-head h3 {
+  margin-bottom: 0.15rem;
+}
+
+.job-head .job-org {
+  margin-bottom: 0;
+}
+
+.job-logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0.3rem;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.job-logo img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+}
+
+.job-logo-mono {
+  background: var(--surface-2);
+  color: var(--blue-300);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
 .job ul {
   margin: 0;
   color: var(--muted);
