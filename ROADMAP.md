@@ -187,7 +187,7 @@ Fill from Appendix A first, then enrich from the repo READMEs. Anything not in a
 - ~~**BrainCT / NL2SQL case studies**~~ dropped Dec 7, 2026
 - [ ] **Mayo Clinic:** experience entry at resume-level detail only; no separate page for now
 - [x] **Experience from LinkedIn (Dec 7, 2026):** added Graduate Teaching Assistant (Northeastern CAMD, Sep 2026–present) and Machine Learning Intern (Indium Software, Jun–Sep 2023) from my LinkedIn screenshots; company logos in `assets/images/logos/`. Mayo role shown as "Computational Pathology and AI Intern" at my request
-- [ ] **Resume PDF** copied to `assets/resume.pdf` (current MLE version). Blocked: the current PDF includes my phone number; I'll export a version without it (see Open question 8)
+- [x] **Resume PDF** copied to `assets/resume.pdf` (Dec 7, 2026: "Pratosh_Karthikeyan_Resume Portfolio.pdf", no phone number). Its "Portfolio" link still points to datascienceportfol.io (see Phase 8)
 - [ ] **OG preview image** created at 1200×630
 - [ ] Resolve or list every remaining `[TODO]` under Open questions
 - [ ] Commit: `phase 6: content`
@@ -270,7 +270,7 @@ python -m http.server 8000
 5. **Mayo Clinic:** what can be said publicly beyond the resume? Is there a poster, abstract, or paper to link?
 6. **Headshot:** include one or not?
 7. ~~**Old site:** is anything on the `old-site` branch worth carrying over?~~ Resolved: the old site was a single digital-clock demo page; nothing to carry over.
-8. **Resume PDF without phone number:** `Pratosh_Karthikeyan_Resume_MLE.pdf` includes my phone number. Export a copy without it (and with pratox1112.github.io in place of datascienceportfol.io), then save it as `assets/resume.pdf`. Until then the Resume links 404.
+8. ~~**Resume PDF without phone number.**~~ Resolved Dec 7, 2026: the portfolio version of the resume has no phone number and is at `assets/resume.pdf`. Its Portfolio link still goes to datascienceportfol.io.
 
 9. **Projects page claims (checked Dec 7, 2026).** `/projects/` lists 11 projects; every number was checked against the repo README. Dropped from the old datascienceportfol.io text because the README doesn't support them: FortuneRAG "p95 <3s" and "Monte Carlo simulation"; NewsRAG "60% faster retrieval" and "fine-tuned LLaMA-3"; Fetal "recall improved by 72%" (the README says minority-class recall *is* 72%); Genome "NER-based representation". **Fleet Optimizer's README reports RMSE 3.72 and MAE 4.37, which is impossible (RMSE is never below MAE)**, so the site shows no numbers for it until the README is fixed. The Brain CT segmentation project (IoU = 1.0, no public repo) is left off. The old site's Mayo Clinic bullets conflict with the resume and are not used anywhere.
 
