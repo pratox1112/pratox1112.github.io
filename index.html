@@ -183,6 +183,7 @@
             <ul class="points">
             <li>The deployed worker builds a prompt byte-identical to the offline evaluation prompt (checked on 500 validation PRs), so the offline numbers describe the deployed model.</li>
             <li>A shadow replay of 103 numpy test PRs through the Cloud Run deployment matched the offline GPU measurement (McNemar p = 1.0).</li>
+            <li>Built from 28,738 past PRs to a Terraform-deployed Cloud Run service, with 356 tests.</li>
             <li>Only the executor can write to GitHub: it acts on an approved content hash, only for allowlisted actions, and never twice.</li>
             </ul>
             <ul class="chips">
@@ -251,10 +252,11 @@
               </div>
             </div>
             <ul>
-            <li>Pretrained DINOv3 (ViT-G, ViT-H) pathology foundation models with self-supervised learning on 1,500 ovarian cancer WSIs (18.2M tiles) across 8 H100 GPUs on a Slurm cluster.</li>
-            <li>Benchmarked DINOv3 checkpoints against UNI2 and Virchow2 with a PyTorch linear-probing pipeline on held-out data; ViT-G at 10x was the strongest in-house configuration.</li>
-            <li>Built per-criterion LLM orchestration with a GraphRAG layer for clinical trial eligibility screening: <strong>100% sensitivity at 75% specificity</strong> on 1,000 patients with known eligibility.</li>
-            <li>Served LLaMA 3.1 70B with vLLM on 4 A100 GPUs under Slurm, sustaining 500 tokens/s at 2s average latency per request.</li>
+            <li>Patched ovarian cancer whole-slide images at multiple magnifications using OpenSlide and CLAM for model training.</li>
+            <li>Pretrained DINOv3 (ViT-G, ViT-H) via self-supervised learning, with hyperparameter tuning across checkpoints.</li>
+            <li>Designed a linear-probing pipeline to benchmark DINOv3 checkpoints against the UNI2 and Virchow2 foundation models.</li>
+            <li>Developed a two-model LLMOps system (Gemini 2.5 Pro, LLaMA 3.1) for automated clinical trial eligibility screening, with per-criterion orchestration and a GraphRAG layer for relationship-aware reasoning.</li>
+            <li>Hosted LLaMA 3.1 with vLLM on a Slurm-managed multi-GPU cluster, achieving <strong>100% true-positive validation</strong>.</li>
             </ul>
           </div>
         </li>
