@@ -188,8 +188,8 @@ Fill from Appendix A first, then enrich from the repo READMEs. Anything not in a
 - [ ] **Mayo Clinic:** experience entry at resume-level detail only; no separate page for now
 - [x] **Experience from LinkedIn (Dec 7, 2026):** added Graduate Teaching Assistant (Northeastern CAMD, Sep 2026–present) and Machine Learning Intern (Indium Software, Jun–Sep 2023) from my LinkedIn screenshots; company logos in `assets/images/logos/`. Mayo role shown as "Computational Pathology and AI Intern" at my request
 - [x] **Resume PDF** copied to `assets/resume.pdf` (Dec 7, 2026: "Pratosh_Karthikeyan_Resume Portfolio.pdf", no phone number). Its "Portfolio" link still points to datascienceportfol.io (see Phase 8)
-- [ ] **OG preview image** created at 1200×630
-- [ ] Resolve or list every remaining `[TODO]` under Open questions
+- [x] **OG preview image** created at 1200×630 (`assets/og-image.png`: name, tagline, BrainCT 0.977 AUC, PRPilot 70.3%)
+- [x] Resolve or list every remaining `[TODO]` under Open questions (none left on the pages)
 - [ ] Commit: `phase 6: content`
 
 ---
@@ -205,14 +205,14 @@ python -m http.server 8000
 
 **QA checklist**
 
-- [ ] Every link works: nav, project links, repo links, resume PDF, email, 404 page
-- [ ] Looks right at 360px, 768px, and desktop widths
-- [ ] Light and dark mode both readable
-- [ ] Full keyboard navigation with visible focus
-- [ ] No console errors
-- [ ] Images compressed; total page weight kept small
+- [x] Every link works: nav, project links, repo links, resume PDF, email, 404 page (Dec 7, 2026: all internal links/anchors resolve, 14 GitHub links return 200; LinkedIn can't be checked automatically)
+- [x] Looks right at 360px, 768px, and desktop widths (no horizontal overflow at 360/768/1024/1440)
+- [x] ~~Light and dark mode both readable~~ Dark only (decided Nov 15, 2026); text contrast checked against WCAG AA
+- [x] Full keyboard navigation with visible focus (native links and buttons only, skip link, `:focus-visible` outline everywhere). Worth one manual Tab-through in a real browser
+- [x] No console errors (home, projects, 404)
+- [x] Images compressed; total page weight kept small (home ≈ 190 KB uncompressed, all assets self-hosted)
 - [ ] Lighthouse run on home page and the projects page; fix anything flagged in accessibility and performance
-- [ ] No `[TODO]` placeholders left on the pages
+- [x] No `[TODO]` placeholders left on the pages
 - [ ] Link preview checked (paste the URL into a LinkedIn post draft without posting)
 
 **Launch**
