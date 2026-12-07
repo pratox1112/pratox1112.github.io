@@ -23,7 +23,7 @@
 
 A fast, simple portfolio that an MLE recruiter or hiring manager can skim in under a minute and come away knowing three things: what I build, my two strongest projects with real results, and how to reach me. It will be linked from my resume header, replacing datascienceportfol.io.
 
-**Done means:** live at pratox1112.github.io, works well on a phone, uses the dark theme (dark only, decided Nov 15, 2026), has two complete case studies, and every number on it is traceable to a source.
+**Done means:** live at pratox1112.github.io, works well on a phone, uses the dark theme (dark only, decided Nov 15, 2026), has a projects page covering every project, and every number on it is traceable to a source.
 
 ---
 
@@ -71,8 +71,7 @@ pratox1112.github.io/
 │   ├── fonts/
 │   └── images/           # diagrams, screenshots (compressed)
 └── projects/
-    ├── brainct.html
-    └── nl2sql.html
+    └── index.html        # all projects (case-study pages removed Dec 7, 2026)
 ```
 
 - [x] Create every file with valid HTML5 boilerplate: `lang="en"`, `charset`, viewport meta tag
@@ -92,7 +91,7 @@ pratox1112.github.io/
 
 - **Subject:** an ML engineer who works across medical imaging, LLM systems, and production MLOps.
 - **Audience:** recruiters and MLE hiring managers skimming quickly, often on a phone, arriving from my resume or LinkedIn.
-- **Primary job:** get the visitor into a project case study or to my contact details.
+- **Primary job:** get the visitor into a project or to my contact details.
 
 **Process**
 
@@ -137,7 +136,7 @@ Sections, in this order:
 
 1. **Header:** my name, nav links to Projects, Experience, Resume (PDF), Contact
 2. **Intro:** name, a one-line positioning statement, two or three sentences about what I build, links to GitHub, LinkedIn, resume, and email
-3. **Featured projects:** BrainCT and Agentic NL2SQL. For each: a two-sentence summary, two or three headline results, and links to the case study and the repo
+3. **Featured projects:** BrainCT and PRPilot (changed from NL2SQL on Dec 7, 2026). For each: a two-sentence summary, two or three headline results, and links to the repo and its results
 4. **Experience:** Mayo Clinic, Ideatec Softwares, Diggibyte Technologies. Role, dates, and two or three condensed lines each
 5. **Skills:** grouped the same way as the resume, compact
 6. **Education:** Northeastern MS ECE (Dec 2026), Sri Venkateswara College of Engineering BE
@@ -152,7 +151,9 @@ Tasks:
 
 ---
 
-## Phase 5: Case-study page template
+## Phase 5: Case-study page template (dropped Dec 7, 2026)
+
+The case-study pages were removed: projects link straight to their repos, and the projects page carries each project's summary and headline results. Kept below for the record.
 
 Build the structure in `projects/brainct.html` with placeholders, then copy it to `projects/nl2sql.html`.
 
@@ -182,10 +183,9 @@ Tasks:
 Fill from Appendix A first, then enrich from the repo READMEs. Anything not in a source gets a `[TODO]` placeholder.
 
 - [x] **Home page:** replace all placeholder copy using Appendix A (positioning line uses option 1: "ML engineer building medical imaging models, LLM systems, and the infrastructure that serves them.")
-- [ ] **BrainCT case study:** source is the BrainCT repo README (URL in Open questions). Results table and stack filled from the README; problem, architecture, decisions, role and timeframe still [TODO]
-- [ ] **NL2SQL case study:** source is the NL2SQL repo README (URL in Open questions). Results table and stack filled from the README; problem, architecture, decisions, role and timeframe still [TODO]
+- [x] **Projects page:** all 11 projects, every number checked against its repo README; BrainCT and PRPilot featured
+- ~~**BrainCT / NL2SQL case studies**~~ dropped Dec 7, 2026
 - [ ] **Mayo Clinic:** experience entry at resume-level detail only; no separate page for now
-- [ ] **Architecture diagrams** for both projects, exported to `assets/images/`
 - [ ] **Resume PDF** copied to `assets/resume.pdf` (current MLE version). Blocked: the current PDF includes my phone number; I'll export a version without it (see Open question 8)
 - [ ] **OG preview image** created at 1200×630
 - [ ] Resolve or list every remaining `[TODO]` under Open questions
@@ -210,7 +210,7 @@ python -m http.server 8000
 - [ ] Full keyboard navigation with visible focus
 - [ ] No console errors
 - [ ] Images compressed; total page weight kept small
-- [ ] Lighthouse run on home page and one case study; fix anything flagged in accessibility and performance
+- [ ] Lighthouse run on home page and the projects page; fix anything flagged in accessibility and performance
 - [ ] No `[TODO]` placeholders left on the pages
 - [ ] Link preview checked (paste the URL into a LinkedIn post draft without posting)
 
@@ -229,7 +229,7 @@ python -m http.server 8000
 - [ ] Resume: replace the datascienceportfol.io link with pratox1112.github.io; make sure all resume links are real hyperlinks
 - [ ] LinkedIn: add the site to the profile's contact info and Featured section
 - [ ] GitHub profile cleanup:
-  - [ ] Pin BrainCT, NL2SQL, and the best one or two other repos
+  - [ ] Pin BrainCT, PRPilot, and the best one or two other repos
   - [ ] Replace the default profile README with one that matches the site
   - [ ] Fix the email on the profile README (it currently shows a different address than the resume)
   - [ ] Each pinned repo's README has a diagram, headline results, and a "how to run" section
@@ -238,7 +238,7 @@ python -m http.server 8000
 
 ## Phase 9: Later (optional)
 
-- [ ] **BrainCT live demo** on Hugging Face Spaces using the ONNX INT8 model on CPU, embedded in the case study. Check the dataset's license terms before hosting any sample scans.
+- [ ] **BrainCT live demo** on Hugging Face Spaces using the ONNX INT8 model on CPU, linked from its project card. Check the dataset's license terms before hosting any sample scans.
 - [ ] **NL2SQL demo:** a recorded GIF or short video of the agent routing a failed query (a live demo would cost LLM API calls)
 - [ ] **Short write-ups**, one per finding:
   - INT8 accuracy cost depends on CPU support (VNNI vs no VNNI)
@@ -246,7 +246,7 @@ python -m http.server 8000
   - domain hints and the paired McNemar test
 - [ ] **Custom domain** (e.g., pratosh.dev): add under Settings → Pages → Custom domain and set DNS at the registrar
 - [ ] **Privacy-friendly analytics**, if I want to know whether anyone visits
-- [ ] **New project pages** as projects ship, using the Phase 5 template
+- [ ] **New projects** added to the projects page as they ship
 - [ ] Reconsider Astro only if posts become regular
 
 ---

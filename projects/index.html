@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#060b16">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/ibm-plex-mono-latin-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261207e">
+  <link rel="stylesheet" href="/styles.css?v=20261207f">
   <link rel="canonical" href="https://pratox1112.github.io/projects/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Pratosh Karthikeyan">
@@ -23,7 +23,7 @@
   <meta name="twitter:title" content="Projects">
   <meta name="twitter:description" content="All projects by Pratosh Karthikeyan: medical imaging, LLM systems and agents, MLOps, causal ML and data engineering.">
   <meta name="twitter:image" content="https://pratox1112.github.io/assets/og-image.png">
-  <script src="/site.js?v=20261207e" defer></script>
+  <script src="/site.js?v=20261207f" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -70,7 +70,7 @@
         <div class="project-grid featured-cards">
         <article class="card project-card" data-areas="imaging mlops" aria-labelledby="pc-brainct">
           <div class="pc-visual">
-            <h3 class="pc-name" id="pc-brainct"><a href="/projects/brainct.html">BrainCT</a></h3>
+            <h3 class="pc-name" id="pc-brainct"><a href="https://github.com/pratox1112/BrainCT-Hemorrhage-MLOps">BrainCT</a></h3>
 <svg class="art" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><ellipse class="dim" cx="46" cy="45" rx="30" ry="37"/><ellipse class="soft" cx="46" cy="45" rx="22" ry="29"/><ellipse class="soft" cx="46" cy="45" rx="12" ry="17"/><g class="spin" style="transform-origin:46px 45px"><line class="ln" x1="46" y1="45" x2="46" y2="6"/></g><circle class="am pulse" cx="57" cy="34" r="4.5"/><path class="soft" d="M84 45 H100"/><rect class="fl grow" x="106" y="30" width="6" height="40" rx="1.5" style="animation-delay:-0.0s"/><rect class="am grow" x="116" y="24" width="6" height="46" rx="1.5" style="animation-delay:-0.5s"/><rect class="fl grow" x="126" y="18" width="6" height="52" rx="1.5" style="animation-delay:-1.0s"/><rect class="fl grow" x="136" y="30" width="6" height="40" rx="1.5" style="animation-delay:-1.5s"/><rect class="fl grow" x="146" y="24" width="6" height="46" rx="1.5" style="animation-delay:-2.0s"/></svg>
           </div>
           <div class="pc-body">
@@ -93,39 +93,7 @@
               <li>W&amp;B</li>
             </ul>
             <ul class="links">
-              <li><a href="/projects/brainct.html">Case study →</a></li>
               <li><a href="https://github.com/pratox1112/BrainCT-Hemorrhage-MLOps">Code on GitHub →</a></li>
-            </ul>
-          </div>
-        </article>
-        <article class="card project-card" data-areas="llm" aria-labelledby="pc-nl2sql">
-          <div class="pc-visual">
-            <h3 class="pc-name" id="pc-nl2sql"><a href="/projects/nl2sql.html">Agentic NL2SQL</a></h3>
-<svg class="art" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><line class="dim" x1="20" y1="60" x2="140" y2="60"/><circle class="fl-dim" cx="20" cy="60" r="7"/><circle class="fl-dim" cx="50" cy="60" r="7"/><circle class="fl-dim" cx="80" cy="60" r="7"/><circle class="fl-dim" cx="110" cy="60" r="7"/><circle class="fl-dim" cx="140" cy="60" r="7"/><path class="am-ln flow" d="M140 52 C140 14, 50 14, 50 52"/><circle class="fl hop" cx="20" cy="60" r="3.5"/></svg>
-          </div>
-          <div class="pc-body">
-            <p class="pc-tag">Agentic AI</p>
-            <p class="pc-sub">Self-Correcting Multi-Agent Text-to-SQL</p>
-            <p>Five LangGraph agents; an error-classification router sends each failed query back to the agent that caused it.</p>
-            <ul class="pc-results">
-              <li><strong class="accent">44.20%</strong> accuracy on 500 BIRD-SQL questions, schema-only (no evidence hints)</li>
-              <li>52.67% with domain hints, up from 44.00% on a 150-question slice (McNemar p = 0.0072)</li>
-              <li>7-tool MCP server; read-only guardrails with 0 false rejections across 1,132 statements</li>
-              <li>119 tests with GitHub Actions CI</li>
-            </ul>
-            <ul class="chips">
-              <li>LangGraph</li>
-              <li>MCP</li>
-              <li>OpenAI</li>
-              <li>Groq</li>
-              <li>FastAPI</li>
-              <li>Snowflake</li>
-              <li>dbt</li>
-              <li>Airflow</li>
-            </ul>
-            <ul class="links">
-              <li><a href="/projects/nl2sql.html">Case study →</a></li>
-              <li><a href="https://github.com/pratox1112/nl2sql-agentic-rag">Code on GitHub →</a></li>
             </ul>
           </div>
         </article>
@@ -160,6 +128,42 @@
             </ul>
           </div>
         </article>
+        </div>
+      </section>
+
+      <section class="project-group" aria-labelledby="more-h">
+        <h2 id="more-h">More projects</h2>
+        <div class="project-grid">
+        <article class="card project-card" data-areas="llm" aria-labelledby="pc-nl2sql">
+          <div class="pc-visual">
+            <h3 class="pc-name" id="pc-nl2sql"><a href="https://github.com/pratox1112/nl2sql-agentic-rag">Agentic NL2SQL</a></h3>
+<svg class="art" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><line class="dim" x1="20" y1="60" x2="140" y2="60"/><circle class="fl-dim" cx="20" cy="60" r="7"/><circle class="fl-dim" cx="50" cy="60" r="7"/><circle class="fl-dim" cx="80" cy="60" r="7"/><circle class="fl-dim" cx="110" cy="60" r="7"/><circle class="fl-dim" cx="140" cy="60" r="7"/><path class="am-ln flow" d="M140 52 C140 14, 50 14, 50 52"/><circle class="fl hop" cx="20" cy="60" r="3.5"/></svg>
+          </div>
+          <div class="pc-body">
+            <p class="pc-tag">Agentic AI</p>
+            <p class="pc-sub">Self-Correcting Multi-Agent Text-to-SQL</p>
+            <p>Five LangGraph agents; an error-classification router sends each failed query back to the agent that caused it.</p>
+            <ul class="pc-results">
+              <li><strong class="accent">44.20%</strong> accuracy on 500 BIRD-SQL questions, schema-only (no evidence hints)</li>
+              <li>52.67% with domain hints, up from 44.00% on a 150-question slice (McNemar p = 0.0072)</li>
+              <li>7-tool MCP server; read-only guardrails with 0 false rejections across 1,132 statements</li>
+              <li>119 tests with GitHub Actions CI</li>
+            </ul>
+            <ul class="chips">
+              <li>LangGraph</li>
+              <li>MCP</li>
+              <li>OpenAI</li>
+              <li>Groq</li>
+              <li>FastAPI</li>
+              <li>Snowflake</li>
+              <li>dbt</li>
+              <li>Airflow</li>
+            </ul>
+            <ul class="links">
+              <li><a href="https://github.com/pratox1112/nl2sql-agentic-rag">Code on GitHub →</a></li>
+            </ul>
+          </div>
+        </article>
         <article class="card project-card" data-areas="llm" aria-labelledby="pc-finqa">
           <div class="pc-visual">
             <h3 class="pc-name" id="pc-finqa"><a href="https://github.com/pratox1112/finqa-verify">finqa-verify</a></h3>
@@ -189,12 +193,6 @@
             </ul>
           </div>
         </article>
-        </div>
-      </section>
-
-      <section class="project-group" aria-labelledby="more-h">
-        <h2 id="more-h">More projects</h2>
-        <div class="project-grid">
         <article class="card project-card" data-areas="ml mlops" aria-labelledby="pc-promolift">
           <div class="pc-visual">
             <h3 class="pc-name" id="pc-promolift"><a href="https://github.com/pratox1112/PromoLift_AI">PromoLift AI</a></h3>

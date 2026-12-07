@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#060b16">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/ibm-plex-mono-latin-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261207e">
+  <link rel="stylesheet" href="/styles.css?v=20261207f">
   <link rel="canonical" href="https://pratox1112.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Pratosh Karthikeyan">
@@ -23,7 +23,7 @@
   <meta name="twitter:title" content="Pratosh Karthikeyan">
   <meta name="twitter:description" content="Pratosh Karthikeyan, ML engineer: medical imaging models, LLM systems, and the infrastructure that serves them.">
   <meta name="twitter:image" content="https://pratox1112.github.io/assets/og-image.png">
-  <script src="/site.js?v=20261207e" defer></script>
+  <script src="/site.js?v=20261207f" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -132,7 +132,6 @@
               <li>Slurm</li>
             </ul>
             <ul class="links">
-              <li><a href="/projects/brainct.html">Read the case study →</a></li>
               <li><a href="https://github.com/pratox1112/BrainCT-Hemorrhage-MLOps">Code on GitHub →</a></li>
             <li><a href="https://github.com/pratox1112/BrainCT-Hemorrhage-MLOps/blob/main/docs/results.md">How each number was measured →</a></li>
             </ul>
@@ -140,74 +139,76 @@
         </div>
       </article>
 
-      <article class="featured" aria-labelledby="nl2sql-name">
+      <article class="featured" aria-labelledby="prpilot-name">
         <p class="eyebrow">Featured project</p>
-        <h2 id="nl2sql-name">Agentic NL2SQL</h2>
+        <h2 id="prpilot-name">PRPilot</h2>
         <div class="featured-grid">
           <div class="result-panel">
             <div class="result-main">
-              <p class="figure">44.20%</p>
-              <p>Accuracy on 500 BIRD-SQL questions, schema-only (without BIRD’s evidence hints)</p>
+              <p class="figure">70.3%</p>
+              <p>Maintainer match on 5,562 held-out test PRs, ahead of its 122B teacher (65.0%, p &lt; 1e-6) at about 1/20 of its GPU time</p>
             </div>
             <dl class="result-list">
             <div>
-              <dt>52.67%</dt>
-              <dd>with domain hints, up from 44.00%, on a 150-question slice</dd>
+              <dt>0 lost</dt>
+              <dd>events in a burst of 500 webhooks plus 50 redeliveries, with 0 duplicate proposals</dd>
             </div>
             <div>
-              <dt>p = 0.0072</dt>
-              <dd>paired McNemar test, 17 fixed vs 4 broken</dd>
+              <dt>0.40%</dt>
+              <dd>of 2,000 prompt-injection attacks reached a proposed action; no label or reviewer canary did</dd>
             </div>
             <div>
-              <dt>0</dt>
-              <dd>false rejections by read-only guardrails across 1,132 statements</dd>
+              <dt>68.1%</dt>
+              <dd>tied with Gemini 3.8 Flash on a 500-PR test sample, both with retries (p = 1.0)</dd>
             </div>
             <div>
-              <dt>119</dt>
-              <dd>tests with GitHub Actions CI</dd>
+              <dt>$0.025–0.029</dt>
+              <dd>per PR on Cloud Run CPU, from measured usage at list prices</dd>
             </div>
             </dl>
-            <p class="result-note">Measured on the original configuration: gpt-5-mini as planner and generator.</p>
+            <p class="result-note">Scored against what maintainers actually did on held-out PRs from cilium, kubernetes and pandas, plus numpy, a repo it never saw in training.</p>
           </div>
           <div class="featured-body">
-            <p class="eyebrow">Agentic AI · LLM systems</p>
-            <h3>Self-correcting multi-agent text-to-SQL that routes each failure to the agent that caused it</h3>
-            <p>Five agents wired as a LangGraph state machine. Instead of re-prompting with a raw error, an error-classification router diagnoses why a query failed and sends it back to the agent responsible: a wrong table goes to the retriever, bad syntax to the generator, faulty logic to the planner.</p>
+            <p class="eyebrow">Fine-tuning · LLM systems</p>
+            <h3>Pull request triage with a fine-tuned 1.7B model, from webhook to approved write</h3>
+            <p>A GitHub App that proposes a new PR’s type, labels, reviewers and related issues, and writes to GitHub only after a person approves that exact proposal. Untrusted PR text is screened for prompt injection, personal data and secrets before any model sees it. The model is Qwen3-1.7B, LoRA-tuned on labels from a 122B teacher and served as a 1.05 GiB GGUF on CPU.</p>
             <ol class="pipeline" aria-label="Pipeline">
-            <li style="--i:0">question</li>
-            <li style="--i:1">schema retriever</li>
-            <li style="--i:2">planner</li>
-            <li style="--i:3">SQL generator</li>
-            <li style="--i:4">executor</li>
-            <li style="--i:5">error router</li>
+            <li style="--i:0">signed webhook</li>
+            <li style="--i:1">Pub/Sub</li>
+            <li style="--i:2">screening</li>
+            <li style="--i:3">Qwen3-1.7B · CPU</li>
+            <li style="--i:4">proposal + hash</li>
+            <li style="--i:5">approved write</li>
             </ol>
             <ul class="points">
-            <li>Exposed as a 7-tool MCP server with read-only enforcement at the tool boundary, verified across 1,132 benchmark statements with 0 false rejections.</li>
-            <li>Schema size doesn’t predict accuracy, semantic clarity does: the 199-column database scores 56.86% while an 89-column one scores 16.67%.</li>
-            <li>Domain hints raised accuracy from 44.00% to 52.67%, and nearly doubled it on challenging questions (24.24% → 42.42%).</li>
+            <li>The deployed worker builds a prompt byte-identical to the offline evaluation prompt (checked on 500 validation PRs), so the offline numbers describe the deployed model.</li>
+            <li>A shadow replay of 103 numpy test PRs through the Cloud Run deployment matched the offline GPU measurement (McNemar p = 1.0).</li>
+            <li>Only the executor can write to GitHub: it acts on an approved content hash, only for allowlisted actions, and never twice.</li>
             </ul>
             <ul class="chips">
-              <li>LangGraph</li>
-              <li>MCP</li>
-              <li>OpenAI</li>
-              <li>Groq</li>
+              <li>Qwen3-1.7B</li>
+              <li>LoRA</li>
+              <li>vLLM</li>
+              <li>llama.cpp</li>
+              <li>Pydantic AI</li>
               <li>FastAPI</li>
-              <li>Streamlit</li>
-              <li>Snowflake</li>
-              <li>dbt</li>
-              <li>Airflow</li>
-              <li>GitHub Actions</li>
+              <li>PostgreSQL</li>
+              <li>Cloud Run</li>
+              <li>Pub/Sub</li>
+              <li>Terraform</li>
+              <li>Langfuse</li>
+              <li>Slurm (H200)</li>
             </ul>
             <ul class="links">
-              <li><a href="/projects/nl2sql.html">Read the case study →</a></li>
-              <li><a href="https://github.com/pratox1112/nl2sql-agentic-rag">Code on GitHub →</a></li>
+              <li><a href="https://github.com/pratox1112/PRPilot">Code on GitHub →</a></li>
+            <li><a href="https://github.com/pratox1112/PRPilot#results">How each number was measured →</a></li>
             </ul>
           </div>
         </div>
       </article>
 
       <div class="see-all">
-        <p><strong>11 projects in all</strong><br>Fine-tuned LLM triage, financial QA, causal uplift modeling, RAG systems and more.</p>
+        <p><strong>11 projects in all</strong><br>Agentic text-to-SQL, financial QA, causal uplift modeling, RAG systems and more.</p>
         <a class="button button-primary" href="/projects/">See all projects <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
       </div>
     </section>
