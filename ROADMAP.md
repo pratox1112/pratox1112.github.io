@@ -186,6 +186,7 @@ Fill from Appendix A first, then enrich from the repo READMEs. Anything not in a
 - [x] **Projects page:** all 11 projects, every number checked against its repo README; BrainCT and PRPilot featured
 - ~~**BrainCT / NL2SQL case studies**~~ dropped Dec 7, 2026
 - [ ] **Mayo Clinic:** experience entry at resume-level detail only; no separate page for now
+- [x] **Experience from LinkedIn (Dec 7, 2026):** added Graduate Teaching Assistant (Northeastern CAMD, Sep 2026–present) and Machine Learning Intern (Indium Software, Jun–Sep 2023) from my LinkedIn screenshots; company logos in `assets/images/logos/`. Mayo role shown as "Computational Pathology and AI Intern" at my request
 - [ ] **Resume PDF** copied to `assets/resume.pdf` (current MLE version). Blocked: the current PDF includes my phone number; I'll export a version without it (see Open question 8)
 - [ ] **OG preview image** created at 1200×630
 - [ ] Resolve or list every remaining `[TODO]` under Open questions
