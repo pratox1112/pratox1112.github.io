@@ -1024,44 +1024,113 @@ strong {
   display: none;
 }
 
-/* Visual header in place of a screenshot: headline figure or the pipeline */
+/* Visual header: the project's name beside a small looping animation of what it does */
 .pc-visual {
   display: grid;
-  align-content: end;
-  min-height: 9rem;
+  grid-template-columns: minmax(min-content, 1fr) minmax(6rem, 44%);
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 9.5rem;
   padding: var(--space-3);
   border-bottom: 1px solid var(--line);
   background:
-    radial-gradient(70% 90% at 100% 0%, rgb(61 130 255 / 0.22), transparent 70%),
+    radial-gradient(70% 90% at 100% 0%, rgb(61 130 255 / 0.2), transparent 70%),
     linear-gradient(rgb(138 184 255 / 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
     linear-gradient(90deg, rgb(138 184 255 / 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
     var(--bg-alt);
 }
 
-.project-card .pc-figure {
+.project-card .pc-name {
   margin: 0;
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 1.8rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  overflow-wrap: normal; /* break between words, never inside a name */
+}
+
+.featured-cards .pc-name {
+  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+}
+
+.project-card .pc-name a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.project-card .pc-name a:hover {
+  color: var(--blue-300);
+}
+
+.project-card .pc-sub {
+  margin: 0 0 0.6rem;
+  color: var(--text);
+  font-size: var(--step-0);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.project-card .pc-results strong.accent {
   color: var(--accent);
   font-family: var(--font-data);
-  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
 }
 
-.project-card .pc-figure-cap {
-  margin: 0.35rem 0 0;
-  color: var(--muted);
-  font-size: 0.8125rem;
-  line-height: 1.45;
+/* ---------- Project animations (inline SVG, CSS only) ---------- */
+
+.art {
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
 
-.project-card .pc-flow {
-  margin: 0;
-  color: var(--blue-300);
-  font-family: var(--font-data);
-  font-size: 0.8125rem;
-  line-height: 1.7;
+.art .ln { fill: none; stroke: var(--blue-300); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.art .dim { fill: none; stroke: var(--line); stroke-width: 1.5; }
+.art .soft { fill: none; stroke: rgb(138 184 255 / 0.35); stroke-width: 1.5; stroke-linecap: round; }
+.art .fl { fill: var(--blue-300); }
+.art .fl-dim { fill: var(--surface-2); stroke: var(--line); stroke-width: 1; }
+.art .am { fill: var(--accent); }
+.art .am-ln { fill: none; stroke: var(--accent); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.art .fb { transform-box: fill-box; }
+
+/* Pause until the card is revealed (site.js adds .in); always pause under reduced motion */
+.js .project-card:not(.in) .art * { animation-play-state: paused; }
+
+@keyframes art-spin { to { transform: rotate(360deg); } }
+@keyframes art-pulse { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes art-pop { 0%, 8% { opacity: 0; transform: scale(0.6); } 16%, 80% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; } }
+@keyframes art-grow { 0% { transform: scaleY(0.1); } 40%, 75% { transform: scaleY(1); } 100% { transform: scaleY(0.1); } }
+@keyframes art-growx { 0% { transform: scaleX(0); } 35%, 80% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes art-draw { from { stroke-dashoffset: var(--len, 300); } to { stroke-dashoffset: 0; } }
+@keyframes art-flow { to { stroke-dashoffset: -24; } }
+@keyframes art-hop { 0% { transform: translateX(0); } 100% { transform: translateX(120px); } }
+@keyframes art-down { 0% { transform: translateY(0); } 100% { transform: translateY(44px); } }
+@keyframes art-right { 0% { transform: translateX(0); opacity: 0; } 15%, 85% { opacity: 1; } 100% { transform: translateX(62px); opacity: 0; } }
+@keyframes art-helix-a { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(28px); } }
+@keyframes art-helix-b { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-28px); } }
+@keyframes art-row { 0%, 100% { fill: var(--surface-2); } 10%, 22% { fill: rgb(61 130 255 / 0.55); } }
+
+.art .spin { transform-box: view-box; animation: art-spin 4s linear infinite; }
+.art .pulse { animation: art-pulse 2s ease-in-out infinite; }
+.art .pop { transform-box: fill-box; transform-origin: center; animation: art-pop 4.8s ease infinite; }
+.art .grow { transform-box: fill-box; transform-origin: bottom; animation: art-grow 3.6s var(--ease) infinite; }
+.art .growx { transform-box: fill-box; transform-origin: left; animation: art-growx 4.2s var(--ease) infinite; }
+.art .draw { stroke-dasharray: var(--len, 300); animation: art-draw 3.2s ease-in-out infinite; }
+.art .flow { stroke-dasharray: 6 6; animation: art-flow 0.9s linear infinite; }
+.art .hop { animation: art-hop 3s ease-in-out infinite; }
+.art .down { animation: art-down 2.4s ease-in-out infinite alternate; }
+.art .right { animation: art-right 2.4s linear infinite; }
+.art .ha { animation: art-helix-a 2.4s ease-in-out infinite; }
+.art .hb { animation: art-helix-b 2.4s ease-in-out infinite; }
+.art .row { animation: art-row 4s linear infinite; }
+
+@media (max-width: 24rem) {
+  .pc-visual {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pc-visual .art {
+    max-width: 12rem;
+  }
 }
 
 .pc-body {
