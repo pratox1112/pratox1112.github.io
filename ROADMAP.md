@@ -271,6 +271,8 @@ python -m http.server 8000
 7. ~~**Old site:** is anything on the `old-site` branch worth carrying over?~~ Resolved: the old site was a single digital-clock demo page; nothing to carry over.
 8. **Resume PDF without phone number:** `Pratosh_Karthikeyan_Resume_MLE.pdf` includes my phone number. Export a copy without it (and with pratox1112.github.io in place of datascienceportfol.io), then save it as `assets/resume.pdf`. Until then the Resume links 404.
 
+9. **Projects page claims (checked Dec 7, 2026).** `/projects/` lists 11 projects; every number was checked against the repo README. Dropped from the old datascienceportfol.io text because the README doesn't support them: FortuneRAG "p95 <3s" and "Monte Carlo simulation"; NewsRAG "60% faster retrieval" and "fine-tuned LLaMA-3"; Fetal "recall improved by 72%" (the README says minority-class recall *is* 72%); Genome "NER-based representation". **Fleet Optimizer's README reports RMSE 3.72 and MAE 4.37, which is impossible (RMSE is never below MAE)**, so the site shows no numbers for it until the README is fixed. The Brain CT segmentation project (IoU = 1.0, no public repo) is left off. The old site's Mayo Clinic bullets conflict with the resume and are not used anywhere.
+
 ---
 
 ## Appendix A: Source facts from the resume

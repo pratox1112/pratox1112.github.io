@@ -904,6 +904,245 @@ strong {
   list-style: none;
 }
 
+/* ---------- "All projects" link under the featured blocks ---------- */
+
+.see-all {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.see-all p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.see-all strong {
+  font-size: var(--step-1);
+}
+
+/* ---------- Projects page ---------- */
+
+.page-hero {
+  padding-block: var(--space-5) var(--space-4);
+}
+
+.page-hero h1 {
+  font-size: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);
+}
+
+.page-hero .lede {
+  max-width: 56ch;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 var(--space-1);
+  padding: 0;
+  list-style: none;
+}
+
+.filter {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--step--1);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.filter:hover {
+  border-color: var(--blue-500);
+  color: var(--text);
+}
+
+.filter[aria-pressed="true"] {
+  border-color: var(--blue-500);
+  background: var(--blue-700);
+  color: #fff;
+}
+
+.filter .count {
+  margin-left: 0.35rem;
+  color: inherit;
+  font-family: var(--font-data);
+  font-size: 0.8125rem;
+  opacity: 0.75;
+}
+
+.filter-status {
+  min-height: 1.5em;
+  margin: 0 0 var(--space-3);
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+.project-group + .project-group {
+  margin-top: var(--space-5);
+}
+
+.project-group > h2 {
+  margin-bottom: var(--space-3);
+  font-size: var(--step-2);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  gap: var(--space-2);
+}
+
+.project-grid.featured-cards {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr));
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.project-card:hover {
+  transform: translateY(-2px);
+}
+
+.project-card[hidden] {
+  display: none;
+}
+
+/* Visual header in place of a screenshot: headline figure or the pipeline */
+.pc-visual {
+  display: grid;
+  align-content: end;
+  min-height: 9rem;
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(70% 90% at 100% 0%, rgb(61 130 255 / 0.22), transparent 70%),
+    linear-gradient(rgb(138 184 255 / 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgb(138 184 255 / 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--bg-alt);
+}
+
+.project-card .pc-figure {
+  margin: 0;
+  color: var(--accent);
+  font-family: var(--font-data);
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-card .pc-figure-cap {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.project-card .pc-flow {
+  margin: 0;
+  color: var(--blue-300);
+  font-family: var(--font-data);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+.pc-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--space-3);
+}
+
+.project-card .pc-tag {
+  margin: 0 0 0.4rem;
+  color: var(--blue-300);
+  font-family: var(--font-data);
+  font-size: var(--step--2);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pc-tag .kind {
+  margin-left: 0.4rem;
+  color: var(--muted);
+}
+
+.project-card h3 {
+  margin-bottom: 0.5rem;
+  font-size: var(--step-1);
+  line-height: 1.25;
+}
+
+.project-card h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.project-card h3 a:hover {
+  color: var(--blue-300);
+}
+
+.project-card .pc-body > p {
+  margin-bottom: var(--space-2);
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+.pc-results {
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  list-style: none;
+  font-size: var(--step--1);
+}
+
+.pc-results li {
+  position: relative;
+  padding-left: 1rem;
+  color: var(--muted);
+}
+
+.pc-results li + li {
+  margin-top: 0.35rem;
+}
+
+.pc-results li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 0.4rem;
+  height: 2px;
+  background: var(--blue-500);
+}
+
+.project-card .chips {
+  margin-bottom: var(--space-2);
+}
+
+.project-card .links {
+  margin-top: auto;
+  padding-top: var(--space-1);
+}
+
 /* ---------- Case study ---------- */
 
 .case-hero {

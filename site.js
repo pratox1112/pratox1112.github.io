@@ -54,6 +54,45 @@
     });
   });
 
+  /* ---------- 2b. Project filters (projects page) ---------- */
+
+  var filterBar = document.querySelector("[data-filters]");
+  if (filterBar) {
+    var cards = document.querySelectorAll("[data-areas]");
+    var groups = document.querySelectorAll(".project-group");
+    var buttons = filterBar.querySelectorAll("[data-filter]");
+    var statusEl = document.getElementById("filter-status");
+    filterBar.hidden = false;
+
+    var apply = function (area) {
+      var shown = 0;
+      Array.prototype.forEach.call(cards, function (card) {
+        var match = area === "all" || card.getAttribute("data-areas").split(" ").indexOf(area) !== -1;
+        card.hidden = !match;
+        if (match) {
+          shown++;
+          card.classList.add("in"); // never leave a filtered-in card mid-reveal
+        }
+      });
+      Array.prototype.forEach.call(groups, function (group) {
+        group.hidden = !group.querySelector("[data-areas]:not([hidden])");
+      });
+      Array.prototype.forEach.call(buttons, function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-filter") === area));
+      });
+      if (statusEl) {
+        statusEl.textContent = area === "all"
+          ? "Showing all " + cards.length + " projects."
+          : "Showing " + shown + " of " + cards.length + " projects.";
+      }
+    };
+
+    Array.prototype.forEach.call(buttons, function (b) {
+      b.addEventListener("click", function () { apply(b.getAttribute("data-filter")); });
+    });
+    apply("all");
+  }
+
   /* ---------- 3. Hero canvas ---------- */
 
   var canvas = document.getElementById("hero-canvas");
